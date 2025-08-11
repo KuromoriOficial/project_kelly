@@ -368,6 +368,16 @@ const EmailFormatter = () => {
                   Copiar Email
                   <Badge variant="secondary" className="ml-2 text-xs">Tecla 0</Badge>
                 </Button>
+                
+                <Button
+                  onClick={downloadAsFile}
+                  variant="outline"
+                  className="hover:bg-emerald-50 border-emerald-300 text-emerald-700"
+                  disabled={!formattedEmail}
+                >
+                  <Download className="h-4 w-4 mr-2" />
+                  Baixar
+                </Button>
               </div>
 
               {formattedEmail && (
