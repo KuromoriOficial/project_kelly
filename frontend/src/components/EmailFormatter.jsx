@@ -102,7 +102,7 @@ const EmailFormatter = () => {
     return formatted;
   };
 
-  const copyToClipboard = () => {
+  const copyToClipboard = async () => {
     if (!formattedEmail) {
       toast({
         title: "Nada para copiar",
@@ -112,12 +112,83 @@ const EmailFormatter = () => {
       return;
     }
 
-    navigator.clipboard.writeText(formattedEmail).then(() => {
+    try {
+      // Try modern clipboard API first
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(formattedEmail);
+        toast({
+          title: "Copiado!",
+          description: "Email formatado copiado para a área de transferência.",
+        });
+      } else {
+        // Fallback for older browsers or non-secure contexts
+        const textArea = document.createElement('textarea');
+        textArea.value = formattedEmail;
+        textArea.style.position = 'fixed';
+        textArea.style.opacity = '0';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        
+        const successful = document.execCommand('copy');
+        document.body.removeChild(textArea);
+        
+        if (successful) {
+          toast({
+            title: "Copiado!",
+            description: "Email formatado copiado para a área de transferência.",
+          });
+        } else {
+          throw new Error('Falha ao copiar');
+        }
+      }
+    } catch (error) {
       toast({
-        title: "Copiado!",
-        description: "Email formatado copiado para a área de transferência.",
+        title: "Erro ao copiar",
+        description: "Não foi possível copiar. Use Ctrl+C manualmente.",
+        variant: "destructive"
       });
-    });
+      console.error('Erro ao copiar:', error);
+    }
+  };
+
+  const downloadAsFile = () => {
+    if (!formattedEmail) {
+      toast({
+        title: "Nada para baixar",
+        description: "Preencha todos os campos para baixar o arquivo.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    try {
+      const element = document.createElement('a');
+      const file = new Blob([formattedEmail], { type: 'text/plain;charset=utf-8' });
+      element.href = URL.createObjectURL(file);
+      
+      // Generate filename with current date and person name
+      const now = new Date();
+      const dateStr = now.toISOString().split('T')[0]; // YYYY-MM-DD format
+      const personNameSafe = personName.replace(/[^a-zA-Z0-9]/g, '_'); // Safe filename
+      element.download = `email_${personNameSafe}_${dateStr}.txt`;
+      
+      document.body.appendChild(element);
+      element.click();
+      document.body.removeChild(element);
+      
+      toast({
+        title: "Arquivo baixado!",
+        description: `Email salvo como arquivo de texto.`,
+      });
+    } catch (error) {
+      toast({
+        title: "Erro ao baixar",
+        description: "Não foi possível baixar o arquivo.",
+        variant: "destructive"
+      });
+      console.error('Erro ao baixar:', error);
+    }
   };
 
   const loadTemplate = (templateText) => {
