@@ -275,7 +275,7 @@ const EmailFormatter = () => {
                   value={formattedEmail || emailText}
                   readOnly
                   className="min-h-48 bg-slate-50 border-slate-200 text-slate-700 resize-none"
-                  placeholder="O email formatado aparecerá aqui..."
+                  placeholder="O email formatado aparecerá aqui automaticamente..."
                 />
                 {(!emailText || !personName || !gender) && (
                   <div className="absolute inset-0 bg-slate-50/80 backdrop-blur-[1px] flex items-center justify-center">
@@ -288,28 +288,21 @@ const EmailFormatter = () => {
               </div>
 
               <div className="flex gap-3">
-                <Button 
-                  onClick={formatEmail}
-                  className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white"
-                  disabled={!emailText || !personName || !gender}
-                >
-                  <MessageSquare className="h-4 w-4 mr-2" />
-                  Formatar Email
-                </Button>
                 <Button
                   onClick={copyToClipboard}
-                  variant="outline"
-                  className="hover:bg-emerald-50 border-emerald-300 text-emerald-700"
+                  className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white"
                   disabled={!formattedEmail}
                 >
                   <Copy className="h-4 w-4 mr-2" />
-                  Copiar
+                  Copiar Email
+                  <Badge variant="secondary" className="ml-2 text-xs">Tecla 0</Badge>
                 </Button>
               </div>
 
               {formattedEmail && (
-                <div className="text-xs text-emerald-600 text-center">
-                  ✓ Email pronto para ser colado!
+                <div className="text-xs text-emerald-600 text-center space-y-1">
+                  <div>✓ Email formatado automaticamente!</div>
+                  <div className="text-slate-500">Pressione '0' para copiar rapidamente</div>
                 </div>
               )}
             </CardContent>
