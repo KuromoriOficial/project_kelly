@@ -223,8 +223,10 @@ const EmailFormatter = () => {
                 <Label htmlFor="personName" className="flex items-center gap-2">
                   <User className="h-4 w-4" />
                   Nome da Pessoa
+                  <Badge variant="outline" className="text-xs">Tecla 1</Badge>
                 </Label>
                 <Input
+                  ref={nameInputRef}
                   id="personName"
                   placeholder="Digite o nome da pessoa..."
                   value={personName}
@@ -238,9 +240,13 @@ const EmailFormatter = () => {
                 <Label className="flex items-center gap-2">
                   <User className="h-4 w-4" />
                   Gênero para Tratamento
+                  <div className="flex gap-1">
+                    <Badge variant="outline" className="text-xs">2=♂</Badge>
+                    <Badge variant="outline" className="text-xs">3=♀</Badge>
+                  </div>
                 </Label>
-                <Select onValueChange={setGender}>
-                  <SelectTrigger className="focus:ring-emerald-500">
+                <Select value={gender} onValueChange={setGender}>
+                  <SelectTrigger ref={genderSelectRef} className="focus:ring-emerald-500">
                     <SelectValue placeholder="Selecione o gênero..." />
                   </SelectTrigger>
                   <SelectContent>
