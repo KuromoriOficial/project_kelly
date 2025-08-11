@@ -103,15 +103,21 @@ const EmailFormatter = () => {
   };
 
   const copyToClipboard = () => {
-    const finalText = formatEmail();
-    if (finalText) {
-      navigator.clipboard.writeText(finalText).then(() => {
-        toast({
-          title: "Copiado!",
-          description: "Email formatado copiado para a área de transferência.",
-        });
+    if (!formattedEmail) {
+      toast({
+        title: "Nada para copiar",
+        description: "Preencha todos os campos para copiar o email.",
+        variant: "destructive"
       });
+      return;
     }
+
+    navigator.clipboard.writeText(formattedEmail).then(() => {
+      toast({
+        title: "Copiado!",
+        description: "Email formatado copiado para a área de transferência.",
+      });
+    });
   };
 
   const loadTemplate = (templateText) => {
