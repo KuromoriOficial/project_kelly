@@ -128,7 +128,7 @@ const EmailFormatter = () => {
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-stone-100 p-4">
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Header */}
-        <div className="text-center space-y-2 py-8">
+        <div className="text-center space-y-4 py-8">
           <h1 className="text-4xl font-bold text-slate-800 flex items-center justify-center gap-3">
             <Mail className="h-10 w-10 text-emerald-600" />
             Formatador de Email
@@ -136,6 +136,32 @@ const EmailFormatter = () => {
           <p className="text-slate-600 text-lg max-w-2xl mx-auto">
             Formate seus emails facilmente com tratamento personalizado por gênero e nome
           </p>
+          
+          {/* Keyboard Shortcuts Info */}
+          <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-4 max-w-2xl mx-auto">
+            <div className="flex items-center gap-2 mb-2">
+              <Zap className="h-4 w-4 text-emerald-600" />
+              <span className="font-medium text-emerald-800 text-sm">Atalhos de Velocidade</span>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs text-emerald-700">
+              <div className="flex items-center gap-1">
+                <Badge variant="secondary" className="text-xs px-1 py-0">1</Badge>
+                <span>Focar Nome</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Badge variant="secondary" className="text-xs px-1 py-0">2</Badge>
+                <span>Masculino</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Badge variant="secondary" className="text-xs px-1 py-0">3</Badge>
+                <span>Feminino</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Badge variant="secondary" className="text-xs px-1 py-0">0</Badge>
+                <span>Copiar</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
