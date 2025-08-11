@@ -6,7 +6,7 @@ import { Label } from './ui/label';
 import { Textarea } from './ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Badge } from './ui/badge';
-import { Copy, Mail, User, MessageSquare, Zap } from 'lucide-react';
+import { Copy, Mail, User, MessageSquare, Zap, Download } from 'lucide-react';
 import { useToast } from '../hooks/use-toast';
 import { mockEmailTemplates } from '../data/mock';
 
