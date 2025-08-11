@@ -1,0 +1,235 @@
+import React, { useState } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
+import { Label } from './ui/label';
+import { Textarea } from './ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import { Badge } from './ui/badge';
+import { Copy, Mail, User, MessageSquare } from 'lucide-react';
+import { useToast } from '../hooks/use-toast';
+import { mockEmailTemplates } from '../data/mock';
+
+const EmailFormatter = () => {
+  const [emailText, setEmailText] = useState('');
+  const [personName, setPersonName] = useState('');
+  const [gender, setGender] = useState('');
+  const [formattedEmail, setFormattedEmail] = useState('');
+  const { toast } = useToast();
+
+  const formatEmail = () => {
+    if (!emailText || !personName || !gender) {
+      toast({
+        title: "Campos obrigatórios",
+        description: "Preencha todos os campos para formatar o email.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    let formatted = emailText;
+    
+    // Replace {NOME} placeholder with actual name
+    formatted = formatted.replace(/{NOME}/g, personName);
+    formatted = formatted.replace(/{nome}/g, personName);
+    
+    // Replace gender-specific placeholders
+    if (gender === 'masculino') {
+      formatted = formatted.replace(/senhor{a}/g, 'senhor');
+      formatted = formatted.replace(/Senhor{a}/g, 'Senhor');
+      formatted = formatted.replace(/Sr{a}/g, 'Sr');
+      formatted = formatted.replace(/caro{a}/g, 'caro');
+      formatted = formatted.replace(/Caro{a}/g, 'Caro');
+    } else if (gender === 'feminino') {
+      formatted = formatted.replace(/senhor{a}/g, 'senhora');
+      formatted = formatted.replace(/Senhor{a}/g, 'Senhora');
+      formatted = formatted.replace(/Sr{a}/g, 'Sra');
+      formatted = formatted.replace(/caro{a}/g, 'cara');
+      formatted = formatted.replace(/Caro{a}/g, 'Cara');
+    }
+
+    setFormattedEmail(formatted);
+    return formatted;
+  };
+
+  const copyToClipboard = () => {
+    const finalText = formatEmail();
+    if (finalText) {
+      navigator.clipboard.writeText(finalText).then(() => {
+        toast({
+          title: "Copiado!",
+          description: "Email formatado copiado para a área de transferência.",
+        });
+      });
+    }
+  };
+
+  const loadTemplate = (templateText) => {
+    setEmailText(templateText);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-stone-100 p-4">
+      <div className="max-w-4xl mx-auto space-y-6">
+        {/* Header */}
+        <div className="text-center space-y-2 py-8">
+          <h1 className="text-4xl font-bold text-slate-800 flex items-center justify-center gap-3">
+            <Mail className="h-10 w-10 text-emerald-600" />
+            Formatador de Email
+          </h1>
+          <p className="text-slate-600 text-lg max-w-2xl mx-auto">
+            Formate seus emails facilmente com tratamento personalizado por gênero e nome
+          </p>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-2">
+          {/* Input Section */}
+          <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm">
+            <CardHeader className="pb-4">
+              <CardTitle className="flex items-center gap-2 text-slate-700">
+                <MessageSquare className="h-5 w-5 text-emerald-600" />
+                Configuração do Email
+              </CardTitle>
+              <CardDescription>
+                Preencha os dados para personalizar seu email
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              {/* Templates Section */}
+              <div className="space-y-3">
+                <Label className="text-sm font-medium text-slate-700">Templates Exemplo</Label>
+                <div className="grid gap-2">
+                  {mockEmailTemplates.map((template, index) => (
+                    <Button
+                      key={index}
+                      variant="outline"
+                      size="sm"
+                      onClick={() => loadTemplate(template.content)}
+                      className="text-left h-auto p-3 text-xs hover:bg-emerald-50 hover:border-emerald-300"
+                    >
+                      <div>
+                        <div className="font-medium text-slate-700">{template.title}</div>
+                        <div className="text-slate-500 truncate">{template.preview}</div>
+                      </div>
+                    </Button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Email Text Input */}
+              <div className="space-y-2">
+                <Label htmlFor="emailText" className="flex items-center gap-2">
+                  <MessageSquare className="h-4 w-4" />
+                  Texto do Email
+                </Label>
+                <Textarea
+                  id="emailText"
+                  placeholder="Cole aqui o texto do seu email. Use {NOME} onde quiser inserir o nome e senhor{a} para tratamento por gênero..."
+                  value={emailText}
+                  onChange={(e) => setEmailText(e.target.value)}
+                  className="min-h-32 resize-none focus:ring-emerald-500"
+                />
+                <div className="text-xs text-slate-500 space-y-1">
+                  <p>💡 Dicas de formatação:</p>
+                  <p>• Use <Badge variant="secondary">{"{NOME}"}</Badge> para inserir o nome</p>
+                  <p>• Use <Badge variant="secondary">senhor{"{a}"}</Badge> para tratamento por gênero</p>
+                </div>
+              </div>
+
+              {/* Name Input */}
+              <div className="space-y-2">
+                <Label htmlFor="personName" className="flex items-center gap-2">
+                  <User className="h-4 w-4" />
+                  Nome da Pessoa
+                </Label>
+                <Input
+                  id="personName"
+                  placeholder="Digite o nome da pessoa..."
+                  value={personName}
+                  onChange={(e) => setPersonName(e.target.value)}
+                  className="focus:ring-emerald-500"
+                />
+              </div>
+
+              {/* Gender Selection */}
+              <div className="space-y-2">
+                <Label className="flex items-center gap-2">
+                  <User className="h-4 w-4" />
+                  Gênero para Tratamento
+                </Label>
+                <Select onValueChange={setGender}>
+                  <SelectTrigger className="focus:ring-emerald-500">
+                    <SelectValue placeholder="Selecione o gênero..." />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="masculino">Masculino (Sr., senhor)</SelectItem>
+                    <SelectItem value="feminino">Feminino (Sra., senhora)</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Preview Section */}
+          <Card className="shadow-lg border-0 bg-white/80 backdrop-blur-sm">
+            <CardHeader className="pb-4">
+              <CardTitle className="flex items-center gap-2 text-slate-700">
+                <Copy className="h-5 w-5 text-emerald-600" />
+                Resultado Formatado
+              </CardTitle>
+              <CardDescription>
+                Visualize como ficará seu email personalizado
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="relative">
+                <Textarea
+                  value={formattedEmail || emailText}
+                  readOnly
+                  className="min-h-48 bg-slate-50 border-slate-200 text-slate-700 resize-none"
+                  placeholder="O email formatado aparecerá aqui..."
+                />
+                {(!emailText || !personName || !gender) && (
+                  <div className="absolute inset-0 bg-slate-50/80 backdrop-blur-[1px] flex items-center justify-center">
+                    <div className="text-center text-slate-500 space-y-2">
+                      <MessageSquare className="h-8 w-8 mx-auto opacity-50" />
+                      <p className="text-sm">Preencha todos os campos para ver a visualização</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex gap-3">
+                <Button 
+                  onClick={formatEmail}
+                  className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white"
+                  disabled={!emailText || !personName || !gender}
+                >
+                  <MessageSquare className="h-4 w-4 mr-2" />
+                  Formatar Email
+                </Button>
+                <Button
+                  onClick={copyToClipboard}
+                  variant="outline"
+                  className="hover:bg-emerald-50 border-emerald-300 text-emerald-700"
+                  disabled={!formattedEmail}
+                >
+                  <Copy className="h-4 w-4 mr-2" />
+                  Copiar
+                </Button>
+              </div>
+
+              {formattedEmail && (
+                <div className="text-xs text-emerald-600 text-center">
+                  ✓ Email pronto para ser colado!
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default EmailFormatter;
