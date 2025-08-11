@@ -67,6 +67,13 @@ const EmailFormatter = () => {
           event.preventDefault();
           copyToClipboard();
           break;
+        case 'd':
+        case 'D':
+          if (event.ctrlKey || event.metaKey) {
+            event.preventDefault();
+            downloadAsFile();
+          }
+          break;
       }
     };
 
