@@ -221,7 +221,7 @@ const EmailFormatter = () => {
               <Zap className="h-4 w-4 text-emerald-600" />
               <span className="font-medium text-emerald-800 text-sm">Atalhos de Velocidade</span>
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs text-emerald-700">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-2 text-xs text-emerald-700">
               <div className="flex items-center gap-1">
                 <Badge variant="secondary" className="text-xs px-1 py-0">1</Badge>
                 <span>Focar Nome</span>
@@ -237,6 +237,10 @@ const EmailFormatter = () => {
               <div className="flex items-center gap-1">
                 <Badge variant="secondary" className="text-xs px-1 py-0">0</Badge>
                 <span>Copiar</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Badge variant="secondary" className="text-xs px-1 py-0">Ctrl+D</Badge>
+                <span>Baixar</span>
               </div>
             </div>
           </div>
