@@ -1,0 +1,25 @@
+🚀 FORMATADOR DE EMAIL - INSTRUÇÕES DE INSTALAÇÃO
+
+1️⃣ Abra o terminal na pasta 'formatador-email'
+
+2️⃣ Execute os comandos:
+   npm install
+   npm start
+
+3️⃣ O projeto abrirá em: http://localhost:3000
+
+⚡ ATALHOS DE VELOCIDADE:
+• Tecla 1 = Focar nome
+• Tecla 2 = Masculino  
+• Tecla 3 = Feminino
+• Tecla 0 = Copiar
+• Ctrl+D = Baixar arquivo
+
+✨ COMO USAR:
+1. Digite seu email
+2. Use {NOME} onde quer inserir o nome
+3. Use senhor{a} para tratamento por gênero
+4. Preencha nome e gênero
+5. Email é formatado automaticamente!
+
+📁 Todos os arquivos estão prontos para usar!
