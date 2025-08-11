@@ -16,16 +16,66 @@ const EmailFormatter = () => {
   const [gender, setGender] = useState('');
   const [formattedEmail, setFormattedEmail] = useState('');
   const { toast } = useToast();
+  
+  // Refs for focus management
+  const nameInputRef = useRef(null);
+  const genderSelectRef = useRef(null);
 
-  const formatEmail = () => {
-    if (!emailText || !personName || !gender) {
-      toast({
-        title: "Campos obrigatórios",
-        description: "Preencha todos os campos para formatar o email.",
-        variant: "destructive"
-      });
-      return;
+  // Auto-format email whenever inputs change
+  useEffect(() => {
+    if (emailText && personName && gender) {
+      formatEmailAuto();
+    } else {
+      setFormattedEmail('');
     }
+  }, [emailText, personName, gender]);
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const handleKeyPress = (event) => {
+      // Only trigger if not focused on input fields
+      if (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA') {
+        return;
+      }
+
+      switch(event.key) {
+        case '1':
+          event.preventDefault();
+          nameInputRef.current?.focus();
+          toast({
+            title: "Atalho ativado",
+            description: "Campo 'Nome da Pessoa' focado",
+          });
+          break;
+        case '2':
+          event.preventDefault();
+          setGender('masculino');
+          toast({
+            title: "Atalho ativado",
+            description: "Gênero masculino selecionado",
+          });
+          break;
+        case '3':
+          event.preventDefault();
+          setGender('feminino');
+          toast({
+            title: "Atalho ativado", 
+            description: "Gênero feminino selecionado",
+          });
+          break;
+        case '0':
+          event.preventDefault();
+          copyToClipboard();
+          break;
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyPress);
+    return () => document.removeEventListener('keydown', handleKeyPress);
+  }, [formattedEmail]);
+
+  const formatEmailAuto = () => {
+    if (!emailText || !personName || !gender) return '';
 
     let formatted = emailText;
     
